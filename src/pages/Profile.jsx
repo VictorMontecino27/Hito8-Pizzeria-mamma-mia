@@ -1,22 +1,28 @@
+import { useContext, useEffect } from "react";
+import { UserContext } from "../context/UserContext";
+import { useNavigate } from "react-router-dom";
+
 const Profile = () => {
+  const { email, logout, getProfile } = useContext(UserContext);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    getProfile();
+  }, []);
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
   return (
-    <div className="container mt-5">
-      <div className="card w-50 mx-auto shadow-sm">
-        <div className="card-header bg-dark text-white">
-          <h3 className="mb-0">👤 Mi Perfil</h3>
-        </div>
-        <div className="card-body">
-          <h5 className="card-title">Información del Usuario</h5>
-          <p className="card-text">
-            <strong>📧 Email:</strong> usuario@mammamipizza.com
-          </p>
-          <hr />
-          <div className="d-grid gap-2">
-            <button className="btn btn-danger">
-              🔒 Cerrar Sesión
-            </button>
-          </div>
-        </div>
+    <div className="container mt-5 text-center">
+      <div className="card p-4 mx-auto" style={{ maxWidth: "400px" }}>
+        <h2>Mi Perfil 🔓</h2>
+        <p className="lead fw-bold mt-3">{email}</p> {/* Mostramos el email */}
+        <button className="btn btn-danger mt-3" onClick={handleLogout}>
+          Cerrar Sesión
+        </button>
       </div>
     </div>
   );
